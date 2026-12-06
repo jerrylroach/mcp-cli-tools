@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "standin": {
+      "command": "python",
+      "args": ["-m", "mcp_cli_tools.standin"]
+    },
+    "remote-example": {
+      "type": "http",
+      "url": "https://mcp.example.test/mcp",
+      "headers": { "X-Team": "${TEAM:-platform}" }
+    }
+  }
+}

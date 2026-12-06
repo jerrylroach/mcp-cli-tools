@@ -1,0 +1,30 @@
+# mcp-cli-tools configuration. Copy to ~/.config/mcp-cli-tools/config.yaml
+# (or point MCP_CLI_TOOLS_CONFIG at any path). Unknown keys are rejected.
+# Secrets never go in this file: use an environment variable or the OS keychain.
+
+# A standard .mcp.json ({"mcpServers": {...}}). Relative paths resolve against this file.
+servers_file: examples/mcp.json
+
+# Shown on stderr when the first readiness attempt fails, e.g. while an interactive
+# SSO login completes in a browser.
+login_wait_hint: "Server not ready yet. If a browser login is pending, finish it; retrying."
+
+# Tools that declare readOnlyHint=false (or destructiveHint=true) are refused by
+# mcp-oneshot unless this is true.
+allow_writes: false
+
+# Bearer token for remote servers (sent as "Authorization: Bearer ...").
+# Environment variable name wins; otherwise the keychain entry for the service name
+# is read (account = current OS user; needs `pip install mcp-cli-tools[keychain]`).
+credential_env: MCP_REMOTE_TOKEN
+credential_service: ""
+
+wait:
+  initial_delay_s: 1        # first pause between attempts
+  backoff_factor: 2         # delay multiplier per failed attempt
+  max_delay_s: 30           # ceiling for the pause (never above 1500)
+  attempt_timeout_s: 60     # one connect+initialize+tools/list attempt (never above 1500)
+  total_timeout_s: 3600     # overall budget; split into waits no longer than 1500 s each
+
+oneshot:
+  call_timeout_s: 120       # connect plus the tool call (never above 1500)

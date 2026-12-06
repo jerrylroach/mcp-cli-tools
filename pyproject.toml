@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-cli-tools"
+version = "0.1.0"
+description = "Two small CLIs for MCP servers: mcp-wait (readiness with backoff) and mcp-oneshot (one tool call)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.13"
+dependencies = ["mcp>=2.3,<3", "pydantic>=2.7", "pyyaml>=6"]
+
+[project.optional-dependencies]
+keychain = ["keyring>=25"]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10", "types-PyYAML", "keyring>=25"]
+
+[project.scripts]
+mcp-wait = "mcp_cli_tools.wait:main"
+mcp-oneshot = "mcp_cli_tools.oneshot:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_cli_tools"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+strict = true
+python_version = "3.13"
+files = ["src"]
+plugins = ["pydantic.mypy"]
